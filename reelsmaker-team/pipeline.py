@@ -28,8 +28,8 @@ def load_agent(name: str) -> str:
     return (ROOT / "agents" / f"{name}.md").read_text(encoding="utf-8")
 
 
-def load_json(name: str):
-    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+def load_json(path):
+    return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
 
 
 def extract_json(text: str):
@@ -113,8 +113,8 @@ def stub_storyboard(script: dict):
     }
 
 
-def run(live: bool, n_topics: int, brief: str, trends: str, history: list):
-    brand = load_json("brand.json")
+def run(live: bool, n_topics: int, brief: str, trends: str, history: list, brand_path: str):
+    brand = load_json(brand_path)
     OUT.mkdir(exist_ok=True)
     run_dir = OUT / "run"
     run_dir.mkdir(exist_ok=True)
@@ -200,6 +200,7 @@ def run(live: bool, n_topics: int, brief: str, trends: str, history: list):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="call the model (needs ANTHROPIC_API_KEY)")
+    ap.add_argument("--brand", default=str(ROOT / "brands" / "bazar.json"), help="brand brief JSON")
     ap.add_argument("--topics", type=int, default=5)
     ap.add_argument("--brief", default="Неделя SREDA: лиды и первые продажи.")
     ap.add_argument("--trends", default="(тренды не переданы)")
@@ -225,7 +226,7 @@ def main():
     history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else []
     mode = "LIVE" if live else "DRY-RUN (заглушки, модель не вызывается)"
     print(f"режим: {mode}, модель: {MODEL}")
-    run(live, args.topics, args.brief, trends, history)
+    run(live, args.topics, args.brief, trends, history, args.brand)
 
 
 if __name__ == "__main__":

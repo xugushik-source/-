@@ -14,7 +14,8 @@
 | Путь | Что |
 |---|---|
 | `agents/*.md` | системные промпты четырёх ролей |
-| `brand.json` | бриф бренда SREDA: тон, запрещённые claims, порог уникальности, структура недели |
+| `brands/bazar.json` | бриф бренда для базара (шаблон, поля TODO нужно заполнить) |
+| `brands/sreda.json` | пример брифа, на котором собраны сценарии SREDA |
 | `pipeline.py` | конвейер; `--selftest` проверяет детектор копипаста |
 | `docs/reference-video.md` | разбор референсного видео из Drive и выводы |
 | `out/run/` | результаты запуска (создаётся при запуске, в git не нужен) |
@@ -23,8 +24,9 @@
 
 ```bash
 python3 pipeline.py --selftest             # проверка детектора копипаста
-python3 pipeline.py                        # dry run: заглушки, модель не вызывается
-ANTHROPIC_API_KEY=... python3 pipeline.py --live --trends-file trends.txt
+python3 pipeline.py                        # dry run для базара: заглушки, модель не вызывается
+python3 pipeline.py --brand brands/sreda.json   # то же для другого бренда
+ANTHROPIC_API_KEY=... python3 pipeline.py --live --brand brands/bazar.json --trends-file trends.txt
 ```
 
 `REELS_MODEL` переопределяет модель (по умолчанию `claude-sonnet-5-5`).
@@ -37,7 +39,8 @@ ANTHROPIC_API_KEY=... python3 pipeline.py --live --trends-file trends.txt
 
 ## Ограничения и решения, которые стоит проверить
 
+- Бриф базара ещё пустой: без фактов о товарах, ценах и аудитории агенты будут выдумывать. Перед `--live` его надо заполнить.
 - `allow_ai_presenter` = false. Синтетический человек в кадре выключен, пока команда не решит иначе.
 - Порог копипаста 0.25 по словесным триграммам — эмпирическое значение, его нужно подобрать на реальных сценариях.
 - Стратег проверяет и через модель, и через детерминированный детектор. Модель не должна быть единственным фильтром.
-- В `brand.json` данные SREDA взяты из сценариев на Google Drive; их нужно сверить с владельцем перед запуском.
+- Данные SREDA в `brands/sreda.json` взяты из сценариев на Google Drive. Для базара нужен отдельный бриф.
