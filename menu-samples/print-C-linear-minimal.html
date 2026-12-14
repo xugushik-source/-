@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Образец C — Линейный минимализм</title>
+<style>
+  body { margin:0; background:#e8e8e6; display:flex; justify-content:center; padding:32px 0; }
+  .sheet { width:720px; min-height:1000px; background:#FAFAF8; color:#1d1d1d; padding:64px 60px; box-sizing:border-box; font-family:"Helvetica Neue",Arial,sans-serif; }
+  .top { display:flex; justify-content:space-between; font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:64px; }
+  h2 { font-size:11px; letter-spacing:.25em; text-transform:uppercase; font-weight:600; margin:0 0 20px; }
+  .item { margin-bottom:22px; }
+  .name { font-size:17px; font-weight:500; display:flex; justify-content:space-between; }
+  .desc { font-size:13px; color:#666; margin-top:4px; line-height:1.5; }
+  .icon { width:42px; height:42px; margin-bottom:10px; }
+  .placeholder { font-size:11px; color:#999; text-align:center; margin-top:64px; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top"><span>Название кондитерской</span><span>Меню</span></div>
+
+  <div class="grid">
+    <div>
+      <h2>Торты</h2>
+      <svg class="icon" viewBox="0 0 42 42" fill="none" stroke="#1d1d1d" stroke-width="1"><rect x="6" y="18" width="30" height="18"/><line x1="6" y1="26" x2="36" y2="26"/><line x1="21" y1="8" x2="21" y2="18"/></svg>
+      <div class="item"><div class="name">Торт «Графит</div><div class="desc">Тёмный шоколад, ганаш · XXX ₽</div></div>
+      <div class="item"><div class="name">Опера</div><div class="desc">Миндаль, кофе, шоколад · XXX ₽</div></div>
+    </div>
+    <div>
+      <h2>Пирожные</h2>
+      <svg class="icon" viewBox="0 0 42 42" fill="none" stroke="#1d1d1d" stroke-width="1"><ellipse cx="21" cy="26" rx="14" ry="5"/><path d="M7 26 Q21 4 35 26"/></svg>
+      <div class="item"><div class="name">Эклер с ванилью</div><div class="desc">Бурбонская ваниль · XXX ₽</div></div>
+      <div class="item"><div class="name">Миндальное пирожное</div><div class="desc">Сезонные ягоды, фисташка · XXX ₽</div></div>
+    </div>
+  </div>
+
+  <div class="placeholder">ОБРАЗЕЦ · названия и цены — заглушки</div>
+</div>
+</body>
+</html>

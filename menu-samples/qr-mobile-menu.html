@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Образец QR-меню — мобильная страница</title>
+<style>
+  body { margin:0; background:#111; display:flex; justify-content:center; }
+  .phone { width:390px; min-height:844px; background:#1F2124; color:#E9DCC0; font-family:"Bodoni Moda","Didot",serif; overflow:hidden; }
+  header { padding:28px 20px 16px; text-align:center; position:sticky; top:0; background:#1F2124; border-bottom:1px solid #3a3d42; }
+  header .brand { font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#C9B07A; font-family:Arial,sans-serif; }
+  header h1 { font-weight:400; font-size:30px; margin:8px 0 14px; }
+  nav { display:flex; gap:8px; overflow-x:auto; font-family:Arial,sans-serif; font-size:12px; }
+  nav span { border:1px solid #C9B07A; color:#C9B07A; padding:6px 12px; border-radius:20px; white-space:nowrap; }
+  nav span.active { background:#C9B07A; color:#1F2124; }
+  main { padding:12px 20px 40px; }
+  h2 { font-size:13px; letter-spacing:.25em; text-transform:uppercase; color:#C9B07A; font-weight:400; margin:28px 0 12px; font-family:Arial,sans-serif; }
+  .item { padding:14px 0; border-bottom:1px solid #2c2f34; }
+  .row { display:flex; justify-content:space-between; gap:12px; font-size:18px; }
+  .price { color:#C9B07A; white-space:nowrap; font-family:Arial,sans-serif; font-size:15px; padding-top:3px; }
+  .desc { font-family:Georgia,serif; font-size:13px; color:#A9A08A; margin-top:6px; font-style:italic; line-height:1.4; }
+  .tags { font-family:Arial,sans-serif; font-size:10px; color:#8a8478; margin-top:6px; letter-spacing:.05em; }
+  .placeholder { font-family:Arial,sans-serif; font-size:11px; color:#6d6a60; text-align:center; padding:20px; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="brand">Название кондитерской</div>
+    <h1>Меню</h1>
+    <nav><span class="active">Торты</span><span>Пирожные</span><span>Выпечка</span><span>Напитки</span></nav>
+  </header>
+  <main>
+    <h2>Торты</h2>
+    <div class="item"><div class="row"><span>Торт «Графит»</span><span class="price">XXX ₽</span></div><div class="desc">Тёмный шоколад, ганаш, сусальное золото</div><div class="tags">без глютена · содержит орехи</div></div>
+    <div class="item"><div class="row"><span>Опера</span><span class="price">XXX ₽</span></div><div class="desc">Миндальный бисквит, кофейный крем, шоколадная глазурь</div><div class="tags">содержит орехи, яйца</div></div>
+
+    <h2>Пирожные</h2>
+    <div class="item"><div class="row"><span>Эклер с ванилью</span><span class="price">XXX ₽</span></div><div class="desc">Бурбонская ваниль, заварной крем</div><div class="tags">содержит глютен, молоко</div></div>
+    <div class="item"><div class="row"><span>Миндальное пирожное</span><span class="price">XXX ₽</span></div><div class="desc">Сезонные ягоды, фисташка</div><div class="tags">содержит орехи</div></div>
+
+    <div class="placeholder">ОБРАЗЕЦ · названия, цены и аллергены — заглушки</div>
+  </main>
+</div>
+</body>
+</html>
